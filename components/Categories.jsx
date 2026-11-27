@@ -8,7 +8,7 @@ import SplitButton from "./SplitButton"
 import InstallationServicesModal from "./InstallationServicesModal"
 import { cardImg } from "@/lib/smImages"
 
-const WA_NUMBER = "917629827285"
+// const WA_NUMBER = "917629827285"
 
 // const openWhatsApp = (e, message) => {
 //   e.preventDefault()
@@ -19,9 +19,11 @@ const WA_NUMBER = "917629827285"
 //     "noopener,noreferrer"
 //   )
 // }
+
 const waLink = () =>
   `http://wa.me/917629827285`
 
+ 
 const paths = {
   design: (
     <>
