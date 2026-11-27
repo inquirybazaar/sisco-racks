@@ -21,7 +21,9 @@ const UP = "absolute bottom-0 top-0 w-4 bg-blue bg-[radial-gradient(circle,var(-
 const THUMB = "relative h-[84px] w-[84px] cursor-pointer rounded-[14px] border-2 border-solid bg-white p-1 transition-[transform,box-shadow,border-color] duration-[180ms] ease-out hover:-translate-y-[5px] max-[720px]:h-16 max-[720px]:w-16"
 const ARROW = "absolute top-1/2 z-[2] -mt-[21px] grid h-[42px] w-[42px] cursor-pointer place-items-center rounded-circle border-2 border-solid border-ink bg-white text-ink transition-[background,color] duration-[180ms] hover:bg-ink hover:text-white"
 const CARD = "rounded-[24px] border border-solid border-line bg-white shadow-[0_6px_24px_rgba(38,58,75,0.06)]"
-const BTN = "inline-flex items-center justify-center gap-2.5 rounded-[12px] border-2 border-solid border-blue bg-white px-7 py-3.5 text-[1rem] font-bold text-ink transition-[background,color] duration-[200ms] [font-family:inherit] hover:bg-blue hover:text-white"
+const BTN = "inline-flex items-center justify-center gap-2.5 rounded-[12px] border-2 border-solid px-7 py-3.5 text-[1rem] font-bold text-white transition-[background,border-color] duration-[200ms] [font-family:inherit]"
+const BTN_WHATSAPP = `${BTN} border-[#15803d] bg-[#15803d] hover:border-[#166534] hover:bg-[#166534]`
+const BTN_CALL = `${BTN} border-[#dc2626] bg-[#dc2626] hover:border-[#b91c1c] hover:bg-[#b91c1c]`
 const TILE_LABEL = "block text-[0.72rem] font-semibold uppercase tracking-[0.04em]"
 const TILE_VALUE = "mt-0.5 block font-display text-[1.45rem] font-bold leading-[1.15] text-ink"
 const labels = {
@@ -258,26 +260,26 @@ export default function ProductDetail({ product: p, related }) {
               <div onClickCapture={openQuote}>
                 <SplitButton dark>Request a quote</SplitButton>
               </div>
-              {c.whatsapp && (
-                <a
-                  className={BTN}
-                  href={waHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={() => handleWhatsappClick({ obj: p })}
-                >
-                  <MessageCircle size={22} strokeWidth={2.2} /> WhatsApp
-                </a>
-              )}
-              {c.phone && (
-                <a
-                  className={BTN}
-                  href={`tel:${c.phone}`}
-                  onClick={() => handleCallClick({ obj: p })}
-                >
-                  <Phone size={22} strokeWidth={2.2} /> Call now
-                </a>
-              )}
+{c.whatsapp && (
+  <a
+    className={BTN_WHATSAPP}
+    href={waHref}
+    target="_blank"
+    rel="noreferrer"
+    onClick={() => handleWhatsappClick({ obj: p })}
+  >
+    <FaWhatsapp size={22} /> WhatsApp
+  </a>
+)}
+{c.phone && (
+  <a
+    className={BTN_CALL}
+    href={`tel:${c.phone}`}
+    onClick={() => handleCallClick({ obj: p })}
+  >
+    <Phone size={22} strokeWidth={2.2} /> Call now
+  </a>
+)}
             </motion.div>
 
             <motion.div className={`${CARD} mt-6 grid grid-cols-[repeat(4,1fr)] max-[1280px]:grid-cols-[1fr_1fr] max-[720px]:order-8 max-[720px]:mx-5 max-[480px]:grid-cols-[1fr]`} variants={rise} custom={5} initial="hidden" animate="show">
