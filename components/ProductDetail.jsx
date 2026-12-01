@@ -118,7 +118,7 @@ function SectionTitle({ children, light }) {
   )
 }
 
-function Gallery({ images, name }) {
+function Gallery({ images, name, p }) {
   const [i, setI] = useState(0)
   const go = (n) => setI((n + images.length) % images.length)
 
@@ -148,7 +148,7 @@ function Gallery({ images, name }) {
         )}
       </div>
 
-      <div className="flex gap-3 overflow-x-auto px-1 pb-2 pt-3">
+      <div className="md:flex gap-3 hidden overflow-x-auto px-1 pb-2 pt-3">
         {images.map((src, k) => (
           <motion.div
             key={src}
@@ -163,6 +163,9 @@ function Gallery({ images, name }) {
           </motion.div>
         ))}
       </div>
+      <motion.h1 className="   md:hidden mt-0  text-[length:clamp(2rem,6vw,5rem)]" initial={{ opacity: 0, y: 34 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1 }}>
+        {p}
+      </motion.h1>
     </div>
   )
 }
@@ -188,7 +191,7 @@ export default function ProductDetail({ product: p, related }) {
     try {
       if (navigator.share) await navigator.share({ title: p.name, url })
       else await navigator.clipboard.writeText(url)
-    } catch (_) {}
+    } catch (_) { }
   }
 
   const highlights = (p.highlights?.length
@@ -197,7 +200,7 @@ export default function ProductDetail({ product: p, related }) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="relative isolate overflow-hidden border-2 border-solid border-ink bg-[linear-gradient(165deg,#c9eaf2_0%,#dbe3fa_40%,#f6f8f9_100%)] pb-10 pt-[124px] before:absolute before:inset-0 before:-z-[1] before:content-[''] before:bg-[repeating-linear-gradient(0deg,rgba(62,92,118,0.14)_0_1px,transparent_1px_4px),repeating-linear-gradient(90deg,rgba(62,92,118,0.1)_0_1px,transparent_1px_7px)] before:[mask-image:linear-gradient(170deg,#000_0%,transparent_70%)] max-[960px]:mx-3 max-[960px]:mt-2.5 max-[960px]:rounded-[28px] max-[960px]:pb-8 max-[960px]:pt-[104px]">
+      <section className="relative isolate overflow-hidden border-2 border-solid border-ink bg-[linear-gradient(165deg,#c9eaf2_0%,#dbe3fa_40%,#f6f8f9_100%)] pb-10 pt-[124px] before:absolute before:inset-0 before:-z-[1] before:content-[''] before:bg-[repeating-linear-gradient(0deg,rgba(62,92,118,0.14)_0_1px,transparent_1px_4px),repeating-linear-gradient(90deg,rgba(62,92,118,0.1)_0_1px,transparent_1px_7px)] before:[mask-image:linear-gradient(170deg,#000_0%,transparent_70%)] max-[960px]:mx-3 max-[960px]:mt-2.5 max-[960px]:rounded-[28px] max-[960px]:pb-1 max-[960px]:pt-[74px]">
         <ShelfCrew />
         <div className="relative z-[1] mx-auto max-w-full px-14 max-[960px]:px-10 max-[720px]:px-5">
           <motion.nav className="flex flex-wrap gap-2 text-[0.85rem] font-semibold text-muted-3" aria-label="Breadcrumb" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
@@ -207,7 +210,7 @@ export default function ProductDetail({ product: p, related }) {
             <span>/</span>
             <span aria-current="page">{p.name}</span>
           </motion.nav>
-          <motion.h1 className="mt-3.5 max-w-[16ch] text-[length:clamp(2.6rem,6vw,5rem)]" initial={{ opacity: 0, y: 34 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1 }}>
+          <motion.h1 className="  hidden md:block mt-3.5 max-w-[16ch] text-[length:clamp(2.6rem,6vw,5rem)]" initial={{ opacity: 0, y: 34 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1 }}>
             {p.name}
           </motion.h1>
           <motion.div className="mt-[18px] flex flex-wrap gap-2.5" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>
@@ -217,9 +220,9 @@ export default function ProductDetail({ product: p, related }) {
       </section>
 
       {/* Below 720px this is a flex column, and the order-* classes set the section sequence */}
-      <div className="bg-[#f6f8fb] pb-2 pt-11 max-[720px]:flex max-[720px]:flex-col">
+      <div className="bg-[#f6f8fb] pb-2 pt-4  md:pt-11 max-[720px]:flex max-[720px]:flex-col">
         <div className="mx-auto grid max-w-full grid-cols-[minmax(0,0.8fr)_minmax(0,0.85fr)] items-start gap-12 px-14 max-[960px]:grid-cols-[1fr] max-[960px]:gap-7 max-[960px]:px-10 max-[720px]:contents">
-          <Gallery images={images} name={p.name} />
+          <Gallery p={p.name} images={images} name={p.name} />
 
           <div className="max-[720px]:contents">
             <motion.div className="flex flex-wrap items-center justify-between gap-3 max-[720px]:order-5 max-[720px]:mx-5 max-[720px]:mt-10" variants={rise} custom={0} initial="hidden" animate="show">
@@ -230,26 +233,47 @@ export default function ProductDetail({ product: p, related }) {
               {p.description}
             </motion.p>
 
-            <motion.div className="mt-6 grid grid-cols-[repeat(3,1fr)] gap-3 max-[1280px]:grid-cols-[1fr] min-[721px]:max-[960px]:grid-cols-[repeat(3,1fr)] max-[720px]:order-2 max-[720px]:mx-5 max-[720px]:grid-cols-[1fr]" variants={rise} custom={3} initial="hidden" animate="show">
-              <div className="flex items-center gap-4 rounded-[18px] bg-[#fdf3dc] px-5 py-4">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-circle bg-[#fbe5b0] text-[#d98c00]"><IndianRupee size={26} strokeWidth={2.5} /></span>
-                <div>
+            <motion.div
+              className="mt-6 grid grid-cols-[repeat(3,1fr)] gap-3 max-[1280px]:grid-cols-[1fr] min-[721px]:max-[960px]:grid-cols-[repeat(3,1fr)] max-[720px]:order-2 max-[720px]:mx-5 max-[720px]:grid-cols-[repeat(3,minmax(0,1fr))] max-[720px]:gap-2"
+              variants={rise}
+              custom={3}
+              initial="hidden"
+              animate="show"
+            >
+              {/* Price */}
+              <div className="flex-row md:flex items-center gap-4 rounded-[18px] bg-[#fdf3dc] px-5 py-4 max-[720px]:gap-2 max-[720px]:px-2 max-[720px]:py-3">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-circle bg-[#fbe5b0] text-[#d98c00] max-[720px]:h-9 max-[720px]:w-9 max-[720px]:mx-auto">
+                  <IndianRupee size={26} className="max-[720px]:h-5 max-[720px]:w-5" strokeWidth={2.5} />
+                </span>
+                <div className="min-w-0 text-center">
                   <small className={`${TILE_LABEL} text-[#b9770a]`}>Price</small>
-                  <b className={TILE_VALUE}>{p.price}</b>
+                  <b className={`${TILE_VALUE} block truncate`}>{p.price}</b>
                 </div>
               </div>
-              <div className="flex items-center gap-4 rounded-[18px] bg-[#e3effd] px-5 py-4">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-circle bg-[#cfe2fa] text-blue"><FileText size={26} strokeWidth={2.2} /></span>
-                <div>
-                  <small className={`${TILE_LABEL} text-blue`}>Minimum order</small>
-                  <b className={TILE_VALUE}>{p.moq}</b>
+
+              {/* Minimum Order */}
+              <div className="flex-row md:flex items-center gap-4 rounded-[18px] bg-[#e3effd] px-5 py-4 max-[720px]:gap-2 max-[720px]:px-2 max-[720px]:py-3">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-circle bg-[#cfe2fa] text-blue max-[720px]:h-9 max-[720px]:w-9 max-[720px]:mx-auto">
+                  <FileText size={26} className="max-[720px]:h-5 max-[720px]:w-5" strokeWidth={2.2} />
+                </span>
+                <div className="min-w-0 text-center">
+                  <small className={`${TILE_LABEL} text-blue`}>Min. order</small>
+                  <b className={`${TILE_VALUE} block truncate`}>{p.moq}</b>
                 </div>
               </div>
-              <div className="flex items-center gap-4 rounded-[18px] bg-[#e2f4e6] px-5 py-4">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-circle bg-[#c8ebd0] text-[#1f8a3b]"><ShoppingBag size={26} strokeWidth={2.2} /></span>
-                <div>
+
+              {/* Load Per Layer */}
+              <div className="flex-row md:flex justify-center items-center gap-4 rounded-[18px] bg-[#e2f4e6] px-5 py-4 max-[720px]:gap-2 max-[720px]:px-2 max-[720px]:py-3">
+
+                <span className="h-12 w-12 shrink-0 flex items-center justify-center rounded-circle bg-[#c8ebd0] text-[#1f8a3b] max-[720px]:h-9 max-[720px]:w-9 max-[720px]:mx-auto">
+                  <ShoppingBag size={26} className="max-[720px]:h-5 max-[720px]:w-5" strokeWidth={2.2} />
+                </span>
+
+                <div className="min-w-0 text-center">
                   <small className={`${TILE_LABEL} text-[#1f8a3b]`}>Load per layer</small>
-                  <b className={TILE_VALUE}><CountUp value={s.loadPerLayer} /></b>
+                  <b className={`${TILE_VALUE} block truncate`}>
+                    <CountUp value={s.loadPerLayer} />
+                  </b>
                 </div>
               </div>
             </motion.div>
