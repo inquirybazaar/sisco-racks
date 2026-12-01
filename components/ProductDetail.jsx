@@ -8,7 +8,7 @@ import RackBlueprint from "./RackBlueprint"
 import ShelfCrew from "./ShelfCrew"
 import QuoteModal from "./QuoteModal"
 import {
-  ShieldCheck, Truck, Award, Settings, Heart, Share2, MessageCircle, Phone,
+  ShieldCheck, Truck, Award, Settings,  Phone,
   IndianRupee, FileText, ShoppingBag, ArrowUpDown, Layers, Package, PaintBucket,
   LayoutGrid, Columns3, Boxes, Wrench, Warehouse, Factory, Store, Lock,
   BadgeCheck,
@@ -21,7 +21,9 @@ const UP = "absolute bottom-0 top-0 w-4 bg-blue bg-[radial-gradient(circle,var(-
 const THUMB = "relative h-[84px] w-[84px] cursor-pointer rounded-[14px] border-2 border-solid bg-white p-1 transition-[transform,box-shadow,border-color] duration-[180ms] ease-out hover:-translate-y-[5px] max-[720px]:h-16 max-[720px]:w-16"
 const ARROW = "absolute top-1/2 z-[2] -mt-[21px] grid h-[42px] w-[42px] cursor-pointer place-items-center rounded-circle border-2 border-solid border-ink bg-white text-ink transition-[background,color] duration-[180ms] hover:bg-ink hover:text-white"
 const CARD = "rounded-[24px] border border-solid border-line bg-white shadow-[0_6px_24px_rgba(38,58,75,0.06)]"
-const BTN = "inline-flex items-center justify-center gap-2.5 rounded-[12px] border-2 border-solid border-blue bg-white px-7 py-3.5 text-[1rem] font-bold text-ink transition-[background,color] duration-[200ms] [font-family:inherit] hover:bg-blue hover:text-white"
+const BTN = "inline-flex items-center justify-center gap-2.5 rounded-[12px] border-2 border-solid px-7 py-3.5 text-[1rem] font-bold text-white transition-[background,border-color] duration-[200ms] [font-family:inherit] max-[720px]:min-w-0 max-[720px]:gap-1.5 max-[720px]:px-2 max-[720px]:py-3 max-[720px]:text-[0.78rem]"
+const BTN_WHATSAPP = `${BTN} border-[#15803d] bg-[#15803d] hover:border-[#166534] hover:bg-[#166534]`
+const BTN_CALL = `${BTN} border-[#dc2626] bg-[#dc2626] hover:border-[#b91c1c] hover:bg-[#b91c1c]`
 const TILE_LABEL = "block text-[0.72rem] font-semibold uppercase tracking-[0.04em]"
 const TILE_VALUE = "mt-0.5 block font-display text-[1.45rem] font-bold leading-[1.15] text-ink"
 const labels = {
@@ -278,31 +280,46 @@ export default function ProductDetail({ product: p, related }) {
               </div>
             </motion.div>
 
-            <motion.div className="mt-5 flex flex-wrap items-center gap-3 max-[720px]:order-2 max-[720px]:mx-5" variants={rise} custom={4} initial="hidden" animate="show">
-              <div onClickCapture={openQuote}>
-                <SplitButton dark>Request a quote</SplitButton>
-              </div>
-              {c.whatsapp && (
-                <a
-                  className={BTN}
-                  href={waHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={() => handleWhatsappClick({ obj: p })}
-                >
-                  <MessageCircle size={22} strokeWidth={2.2} /> WhatsApp
-                </a>
-              )}
-              {c.phone && (
-                <a
-                  className={BTN}
-                  href={`tel:${c.phone}`}
-                  onClick={() => handleCallClick({ obj: p })}
-                >
-                  <Phone size={22} strokeWidth={2.2} /> Call now
-                </a>
-              )}
-            </motion.div>
+<motion.div
+  className="mt-5 flex flex-wrap items-center gap-3 max-[720px]:order-2 max-[720px]:mx-5 max-[720px]:flex-nowrap max-[720px]:gap-2"
+  variants={rise}
+  custom={4}
+  initial="hidden"
+  animate="show"
+>
+  <div
+    onClickCapture={openQuote}
+    className="max-[720px]:min-w-0 max-[720px]:flex-1 max-[720px]:[&>*]:w-full max-[720px]:[&>*]:whitespace-nowrap max-[720px]:[&>*]:px-3 max-[720px]:[&>*]:text-[0.9rem]"
+  >
+    <SplitButton dark>Request a quote</SplitButton>
+  </div>
+
+  {c.whatsapp && (
+    <a
+      className={`${BTN_WHATSAPP} max-[720px]:h-12 max-[720px]:w-12 max-[720px]:shrink-0 max-[720px]:px-0`}
+      href={waHref}
+      target="_blank"
+      rel="noreferrer"
+      aria-label="Chat on WhatsApp"
+      onClick={() => handleWhatsappClick({ obj: p })}
+    >
+      <FaWhatsapp className="h-[20px] w-[20px] shrink-0" />
+      <span className="max-[720px]:hidden">WhatsApp</span>
+    </a>
+  )}
+
+  {c.phone && (
+    <a
+      className={`${BTN_CALL} max-[720px]:h-12 max-[720px]:w-12 max-[720px]:shrink-0 max-[720px]:px-0`}
+      href={`tel:${c.phone}`}
+      aria-label="Call now"
+      onClick={() => handleCallClick({ obj: p })}
+    >
+      <Phone className="h-[20px] w-[20px] shrink-0" strokeWidth={2.2} />
+      <span className="max-[720px]:hidden">Call now</span>
+    </a>
+  )}
+</motion.div>
 
             <motion.div className={`${CARD} mt-6 grid grid-cols-[repeat(4,1fr)] max-[1280px]:grid-cols-[1fr_1fr] max-[720px]:order-8 max-[720px]:mx-5 max-[480px]:grid-cols-[1fr]`} variants={rise} custom={5} initial="hidden" animate="show">
               {trust.map(({ Icon, title, text }, k) => (
@@ -358,18 +375,20 @@ export default function ProductDetail({ product: p, related }) {
                 <RackBlueprint height={s.height} layers={s.layersPerRack} load={s.loadPerLayer} />
                 <figcaption className="text-[0.72rem] text-muted-2">{s.layersPerRack ? "Drawn from the listed height and layers." : "Layer count in the drawing is illustrative."}</figcaption>
               </figure>
-
-              <div className="flex flex-col justify-start gap-6 self-start rounded-lg border border-solid border-line bg-[#f3f5f8] p-4 min-[1030px]:sticky min-[961px]:top-[110px]">
-                {highlights.map(({ Icon, title, text }, k) => (
-                  <div key={title} className="flex items-start gap-4">
-                    <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-circle ${hlTints[k % hlTints.length]}`} aria-hidden="true"><Icon size={22} strokeWidth={2} /></span>
-                    <div>
-                      <strong className="block text-[0.95rem] font-bold leading-[1.25]">{title}</strong>
-                      <p className="mt-1 text-[0.82rem] leading-[1.45] text-muted-2">{text}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
+<div className="flex flex-col justify-start gap-6 self-start rounded-lg border border-solid border-line bg-[#f3f5f8] p-4 min-[1030px]:sticky min-[961px]:top-[110px] max-[720px]:grid max-[720px]:grid-cols-2 max-[720px]:gap-3 max-[720px]:p-3">
+  {highlights.map(({ Icon, title, text }, k) => (
+    <div
+      key={title}
+      className={`flex items-start gap-4 max-[720px]:flex-col max-[720px]:gap-2 max-[720px]:rounded-[14px] max-[720px]:bg-white max-[720px]:p-3 ${k >= 4 ? "max-[720px]:hidden" : ""}`}
+    >
+      <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-circle max-[720px]:h-10 max-[720px]:w-10 ${hlTints[k % hlTints.length]}`} aria-hidden="true"><Icon size={22} strokeWidth={2} /></span>
+      <div>
+        <strong className="block text-[0.95rem] font-bold leading-[1.25] max-[720px]:text-[0.82rem]">{title}</strong>
+        <p className="mt-1 text-[0.82rem] leading-[1.45] text-muted-2 max-[720px]:text-[0.72rem] max-[720px]:leading-[1.4]">{text}</p>
+      </div>
+    </div>
+  ))}
+</div>
             </div>
           </Reveal>
         </section>
@@ -445,34 +464,26 @@ export default function ProductDetail({ product: p, related }) {
               <h2 className="text-[length:clamp(1.9rem,3.6vw,3rem)]">More like this</h2>
               <Link href="/products" className="inline-block cursor-pointer border-2 border-solid border-ink bg-transparent px-7 py-3.5 text-[1rem] font-semibold text-ink transition-[background,color] duration-[250ms] [font-family:inherit] hover:bg-ink hover:text-bg rounded-pill">All products</Link>
             </Reveal>
-            <div className="grid grid-cols-[repeat(3,1fr)] gap-5 max-[720px]:grid-cols-[1fr] max-[960px]:grid-cols-[1fr_1fr]">
-              {related.map((r, idx) => (
-                <Reveal key={r.id} i={idx} className="h-full">
-                  <Link
-                    href={`/products/${r.slug || r.id}`}
-                    className="group/r flex h-full flex-col overflow-hidden rounded-[24px] border-2 border-solid border-ink bg-white transition-[transform,box-shadow] duration-[180ms] ease-out hover:-translate-y-1.5 hover:shadow-lift-hover"
-                  >
-                    <div className="aspect-[4/3] w-full shrink-0 overflow-hidden border-b-[3px] border-solid border-safety bg-white">
-                      <img
-                        className="h-full w-full object-cover transition-transform duration-[250ms] ease-out group-hover/r:scale-[1.06]"
-                        src={imageSrc(r.image)}
-                        alt={r.name}
-                        loading="lazy"
-                      />
-                    </div>
-                    <div className="relative flex min-h-[84px] flex-1 items-center bg-cool py-4 pl-5 pr-16">
-                      <h3 className="font-body text-[1rem] font-bold leading-[1.3] tracking-normal">{r.name}</h3>
-                      <span
-                        className="absolute right-[18px] top-1/2 grid h-[34px] w-[34px] -translate-y-1/2 place-items-center rounded-circle border border-solid border-line bg-white transition-[background] duration-[180ms] group-hover/r:border-safety group-hover/r:bg-safety"
-                        aria-hidden="true"
-                      >
-                        <Arrow />
-                      </span>
-                    </div>
-                  </Link>
-                </Reveal>
-              ))}
-            </div>
+<div className="grid grid-cols-[repeat(3,1fr)] gap-5 max-[960px]:grid-cols-[1fr_1fr] max-[720px]:gap-3">
+  {related.map((r, idx) => (
+    <Reveal key={r.id} i={idx} className={`h-full ${idx >= 4 ? "max-[720px]:hidden" : ""}`}>
+      <Link
+        href={`/products/${r.slug || r.id}`}
+        className="group/r flex h-full flex-col overflow-hidden rounded-[24px] border-2 border-solid border-ink bg-white transition-[transform,box-shadow] duration-[180ms] ease-out hover:-translate-y-1.5 hover:shadow-lift-hover max-[720px]:rounded-[16px]"
+      >
+        <div className="aspect-[4/3] w-full shrink-0 overflow-hidden border-b-[3px] border-solid border-safety bg-white">
+          <img className="h-full w-full object-cover transition-transform duration-[250ms] ease-out group-hover/r:scale-[1.06]" src={imageSrc(r.image)} alt={r.name} loading="lazy" />
+        </div>
+        <div className="relative flex min-h-[84px] flex-1 items-center bg-cool py-4 pl-5 pr-16 max-[720px]:min-h-[64px] max-[720px]:py-2.5 max-[720px]:pl-3 max-[720px]:pr-10">
+          <h3 className="font-body text-[1rem] font-bold leading-[1.3] tracking-normal max-[720px]:text-[0.8rem]">{r.name}</h3>
+          <span className="absolute right-[18px] top-1/2 grid h-[34px] w-[34px] -translate-y-1/2 place-items-center rounded-circle border border-solid border-line bg-white transition-[background] duration-[180ms] group-hover/r:border-safety group-hover/r:bg-safety max-[720px]:right-2 max-[720px]:h-7 max-[720px]:w-7" aria-hidden="true">
+            <Arrow />
+          </span>
+        </div>
+      </Link>
+    </Reveal>
+  ))}
+</div>
           </section>
         )}
 

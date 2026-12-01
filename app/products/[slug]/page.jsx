@@ -47,6 +47,6 @@ export default async function ProductPage({ params }) {
   }
   const product = find(slug)
   if (!product) notFound()
-  const related = products.filter((p) => p.id !== product.id && p.cat === product.cat).slice(0, 3)
+  const related = products.filter((p) => p.id !== product.id && p.cat === product.cat).slice(0, 4)
   return <ProductDetail product={product} related={related} />
 }

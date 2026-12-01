@@ -32,7 +32,7 @@ export default function Footer() {
                 <FaYoutube className="h-5 w-5" aria-hidden="true" />
               </a>
               <a
-                href="https://www.instagram.com/siscosteelproducts?dlrf=MXg5OW8zY2MwN2l2ZQ=="
+                href="https://www.instagram.com/sisco_steel_products/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Sisco Steel Products on Instagram"

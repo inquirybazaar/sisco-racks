@@ -121,7 +121,7 @@ const siteSchema = {
   	},
   	"sameAs": [
         "https://youtube.com/@siscosteelproducts",
-        "https://www.instagram.com/siscosteelproducts",
+        "https://www.instagram.com/sisco_steel_products",
         "https://www.facebook.com/share/1MSMWsYpor/"
   	]
 	},
