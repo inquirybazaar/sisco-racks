@@ -12,7 +12,7 @@ export const metadata = {
 export default function Products() {
   return (
     <>
-      <ProductHead title="Racks and shelving" text="Filter by type, then send us the models you want and your bay sizes for a fixed quote." />
+      <ProductHead title="All Products" text="Filter by type, then send us the models you want and your bay sizes for a fixed quote." />
       <ProductGrid />
       <CTA/>
     </>
