@@ -86,7 +86,7 @@ export default function Hero() {
       </div>
 
       {/* Content: mobile heading + Get a Quote button */}
-      <div className="absolute bottom-10 left-5 z-[5] flex max-w-xl flex-col items-start gap-3 px-2 max-[720px]:bottom-auto max-[720px]:top-[22%] min-[721px]:left-[3.5%] min-[721px]:px-0 md:bottom-16 md:gap-4">
+      <div className="absolute mt-20 bottom-10 left-5 z-[5] flex max-w-xl flex-col items-start gap-3 px-2 max-[720px]:bottom-auto max-[720px]:top-[22%] min-[721px]:left-[3.5%] min-[721px]:px-0 md:bottom-16 md:gap-4">
 
         {/* Mobile heading only */}
         <h1 className="block text-3xl font-bold tracking-tight text-white drop-shadow-[0_3px_12px_rgba(0,0,0,0.5)] min-[721px]:sr-only">
