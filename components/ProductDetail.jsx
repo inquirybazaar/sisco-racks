@@ -8,7 +8,7 @@ import RackBlueprint from "./RackBlueprint"
 import ShelfCrew from "./ShelfCrew"
 import QuoteModal from "./QuoteModal"
 import {
-  ShieldCheck, Truck, Award, Settings,  Phone,
+  ShieldCheck, Truck, Award, Settings, Heart, Share2, MessageCircle, Phone,
   IndianRupee, FileText, ShoppingBag, ArrowUpDown, Layers, Package, PaintBucket,
   LayoutGrid, Columns3, Boxes, Wrench, Warehouse, Factory, Store, Lock,
   BadgeCheck,
@@ -22,9 +22,7 @@ const UP = "absolute bottom-0 top-0 w-4 bg-blue bg-[radial-gradient(circle,var(-
 const THUMB = "relative h-[84px] w-[84px] cursor-pointer rounded-[14px] border-2 border-solid bg-white p-1 transition-[transform,box-shadow,border-color] duration-[180ms] ease-out hover:-translate-y-[5px] max-[720px]:h-16 max-[720px]:w-16"
 const ARROW = "absolute top-1/2 z-[2] -mt-[21px] grid h-[42px] w-[42px] cursor-pointer place-items-center rounded-circle border-2 border-solid border-ink bg-white text-ink transition-[background,color] duration-[180ms] hover:bg-ink hover:text-white"
 const CARD = "rounded-[24px] border border-solid border-line bg-white shadow-[0_6px_24px_rgba(38,58,75,0.06)]"
-const BTN = "inline-flex items-center justify-center gap-2.5 rounded-[12px] border-2 border-solid px-7 py-3.5 text-[1rem] font-bold text-white transition-[background,border-color] duration-[200ms] [font-family:inherit] max-[720px]:min-w-0 max-[720px]:gap-1.5 max-[720px]:px-2 max-[720px]:py-3 max-[720px]:text-[0.78rem]"
-const BTN_WHATSAPP = `${BTN} border-[#15803d] bg-[#15803d] hover:border-[#166534] hover:bg-[#166534]`
-const BTN_CALL = `${BTN} border-[#dc2626] bg-[#dc2626] hover:border-[#b91c1c] hover:bg-[#b91c1c]`
+const BTN = "inline-flex items-center justify-center gap-2.5 rounded-[12px] border-2 border-solid border-blue bg-white px-7 py-3.5 text-[1rem] font-bold text-ink transition-[background,color] duration-[200ms] [font-family:inherit] hover:bg-blue hover:text-white"
 const TILE_LABEL = "block text-[0.72rem] font-semibold uppercase tracking-[0.04em]"
 const TILE_VALUE = "mt-0.5 block font-display text-[1.45rem] font-bold leading-[1.15] text-ink"
 const labels = {
@@ -121,7 +119,7 @@ function SectionTitle({ children, light }) {
   )
 }
 
-function Gallery({ images, name, p }) {
+function Gallery({ images, name }) {
   const [i, setI] = useState(0)
   const go = (n) => setI((n + images.length) % images.length)
 
@@ -151,7 +149,7 @@ function Gallery({ images, name, p }) {
         )}
       </div>
 
-      <div className="md:flex gap-3 hidden overflow-x-auto px-1 pb-2 pt-3">
+      <div className="flex gap-3 overflow-x-auto px-1 pb-2 pt-3">
         {images.map((src, k) => (
           <motion.div
             key={src}
@@ -166,9 +164,6 @@ function Gallery({ images, name, p }) {
           </motion.div>
         ))}
       </div>
-      <motion.h1 className="   md:hidden mt-0  text-[length:clamp(2rem,6vw,5rem)]" initial={{ opacity: 0, y: 34 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1 }}>
-        {p}
-      </motion.h1>
     </div>
   )
 }
@@ -194,7 +189,7 @@ export default function ProductDetail({ product: p, related }) {
     try {
       if (navigator.share) await navigator.share({ title: p.name, url })
       else await navigator.clipboard.writeText(url)
-    } catch (_) { }
+    } catch (_) {}
   }
 
   const highlights = (p.highlights?.length
@@ -203,7 +198,7 @@ export default function ProductDetail({ product: p, related }) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="relative isolate overflow-hidden border-2 border-solid border-ink bg-[linear-gradient(165deg,#c9eaf2_0%,#dbe3fa_40%,#f6f8f9_100%)] pb-10 pt-[124px] before:absolute before:inset-0 before:-z-[1] before:content-[''] before:bg-[repeating-linear-gradient(0deg,rgba(62,92,118,0.14)_0_1px,transparent_1px_4px),repeating-linear-gradient(90deg,rgba(62,92,118,0.1)_0_1px,transparent_1px_7px)] before:[mask-image:linear-gradient(170deg,#000_0%,transparent_70%)] max-[960px]:mx-3 max-[960px]:mt-2.5 max-[960px]:rounded-[28px] max-[960px]:pb-1 max-[960px]:pt-[74px]">
+      <section className="relative isolate overflow-hidden border-2 border-solid border-ink bg-[linear-gradient(165deg,#c9eaf2_0%,#dbe3fa_40%,#f6f8f9_100%)] pb-10 pt-[124px] before:absolute before:inset-0 before:-z-[1] before:content-[''] before:bg-[repeating-linear-gradient(0deg,rgba(62,92,118,0.14)_0_1px,transparent_1px_4px),repeating-linear-gradient(90deg,rgba(62,92,118,0.1)_0_1px,transparent_1px_7px)] before:[mask-image:linear-gradient(170deg,#000_0%,transparent_70%)] max-[960px]:mx-3 max-[960px]:mt-2.5 max-[960px]:rounded-[28px] max-[960px]:pb-8 max-[960px]:pt-[104px]">
         <ShelfCrew />
         <div className="relative z-[1] mx-auto max-w-full px-14 max-[960px]:px-10 max-[720px]:px-5">
           <motion.nav className="flex flex-wrap gap-2 text-[0.85rem] font-semibold text-muted-3" aria-label="Breadcrumb" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
@@ -213,7 +208,7 @@ export default function ProductDetail({ product: p, related }) {
             <span>/</span>
             <span aria-current="page">{p.name}</span>
           </motion.nav>
-          <motion.h1 className="  hidden md:block mt-3.5 max-w-[16ch] text-[length:clamp(2.6rem,6vw,5rem)]" initial={{ opacity: 0, y: 34 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1 }}>
+          <motion.h1 className="mt-3.5 max-w-[16ch] text-[length:clamp(2.6rem,6vw,5rem)]" initial={{ opacity: 0, y: 34 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1 }}>
             {p.name}
           </motion.h1>
           <motion.div className="mt-[18px] flex flex-wrap gap-2.5" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>
@@ -223,10 +218,16 @@ export default function ProductDetail({ product: p, related }) {
       </section>
 
       {/* Below 720px this is a flex column, and the order-* classes set the section sequence */}
-      <div className="bg-[#f6f8fb] pb-2 pt-4  md:pt-11 max-[720px]:flex max-[720px]:flex-col">
+      <div className="bg-[#f6f8fb] pb-2 pt-11 max-[720px]:flex max-[720px]:flex-col">
         <div className="mx-auto grid max-w-full grid-cols-[minmax(0,0.8fr)_minmax(0,0.85fr)] items-start gap-12 px-14 max-[960px]:grid-cols-[1fr] max-[960px]:gap-7 max-[960px]:px-10 max-[720px]:contents">
-          <Gallery p={p.name} images={images} name={p.name} />
+          <Gallery images={images} name={p.name} />
 
+
+<div className="hidden max-[720px]:order-1 max-[720px]:mx-5 max-[720px]:mt-5 max-[720px]:block">
+  <h3 className="text-center text-lg font-bold capitalize !text-[17px]">
+    Planning a bulk order? Get free instant quote.
+  </h3>
+</div>
           <div className="max-[720px]:contents">
             <motion.div className="flex flex-wrap items-center justify-between gap-3 max-[720px]:order-5 max-[720px]:mx-5 max-[720px]:mt-10" variants={rise} custom={0} initial="hidden" animate="show">
               <span className="rounded-pill bg-[#dbeafe] px-3.5 py-1.5 text-[0.75rem] font-bold uppercase tracking-[0.03em] text-blue">{p.category}</span>
@@ -240,21 +241,12 @@ export default function ProductDetail({ product: p, related }) {
        <MinimumOrderMarquee/>
          
 
-            <motion.div
-              className="mt-6 grid grid-cols-[repeat(3,1fr)] gap-3 max-[1280px]:grid-cols-[1fr] min-[721px]:max-[960px]:grid-cols-[repeat(3,1fr)] max-[720px]:order-2 max-[720px]:mx-5 max-[720px]:grid-cols-[repeat(3,minmax(0,1fr))] max-[720px]:gap-2"
-              variants={rise}
-              custom={3}
-              initial="hidden"
-              animate="show"
-            >
-              {/* Price */}
-              <div className="flex-row md:flex items-center gap-4 rounded-[18px] bg-[#fdf3dc] px-5 py-4 max-[720px]:gap-2 max-[720px]:px-2 max-[720px]:py-3">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-circle bg-[#fbe5b0] text-[#d98c00] max-[720px]:h-9 max-[720px]:w-9 max-[720px]:mx-auto">
-                  <IndianRupee size={26} className="max-[720px]:h-5 max-[720px]:w-5" strokeWidth={2.5} />
-                </span>
-                <div className="min-w-0 text-center">
+            <motion.div className="mt-6 grid grid-cols-[repeat(3,1fr)] gap-3 max-[1280px]:grid-cols-[1fr] min-[721px]:max-[960px]:grid-cols-[repeat(3,1fr)] max-[720px]:order-2 max-[720px]:mx-5 max-[720px]:grid-cols-[1fr]" variants={rise} custom={3} initial="hidden" animate="show">
+              <div className="flex items-center gap-4 rounded-[18px] bg-[#fdf3dc] px-5 py-4">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-circle bg-[#fbe5b0] text-[#d98c00]"><IndianRupee size={26} strokeWidth={2.5} /></span>
+                <div>
                   <small className={`${TILE_LABEL} text-[#b9770a]`}>Price</small>
-                  <b className={`${TILE_VALUE} block truncate`}>{p.price}</b>
+                  <b className={TILE_VALUE}>{p.price}</b>
                 </div>
               </div>
               <div className="flex items-center gap-4 rounded-[18px] bg-[#e3effd] px-5 py-4">
@@ -264,26 +256,18 @@ export default function ProductDetail({ product: p, related }) {
                   <b className={TILE_VALUE}>{p.moq}</b>
                 </div>
               </div>
-
-              {/* Load Per Layer */}
-              <div className="flex-row md:flex justify-center items-center gap-4 rounded-[18px] bg-[#e2f4e6] px-5 py-4 max-[720px]:gap-2 max-[720px]:px-2 max-[720px]:py-3">
-
-                <span className="h-12 w-12 shrink-0 flex items-center justify-center rounded-circle bg-[#c8ebd0] text-[#1f8a3b] max-[720px]:h-9 max-[720px]:w-9 max-[720px]:mx-auto">
-                  <ShoppingBag size={26} className="max-[720px]:h-5 max-[720px]:w-5" strokeWidth={2.2} />
-                </span>
-
-                <div className="min-w-0 text-center">
+              <div className="flex items-center gap-4 rounded-[18px] bg-[#e2f4e6] px-5 py-4">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-circle bg-[#c8ebd0] text-[#1f8a3b]"><ShoppingBag size={26} strokeWidth={2.2} /></span>
+                <div>
                   <small className={`${TILE_LABEL} text-[#1f8a3b]`}>Load per layer</small>
-                  <b className={`${TILE_VALUE} block truncate`}>
-                    <CountUp value={s.loadPerLayer} />
-                  </b>
+                  <b className={TILE_VALUE}><CountUp value={s.loadPerLayer} /></b>
                 </div>
               </div>
             </motion.div>
 
-               <motion.h3 className="py-3 capitalize text-center md:text-left">planning a bulk order ? get free instant quote.</motion.h3>
+               <motion.h3 className="py-3 capitalize text-center md:text-left hidden md:block">planning a bulk order ? get free instant quote.</motion.h3>
 
-            <motion.div className="mt-5 flex flex-wrap items-center gap-3 max-[720px]:order-2 max-[720px]:mx-5" variants={rise} custom={4} initial="hidden" animate="show">
+            <motion.div className="mt-5 flex flex-wrap items-center gap-3 max-[720px]:order-1 max-[720px]:mx-5" variants={rise} custom={4} initial="hidden" animate="show">
               <div onClickCapture={openQuote}>
                 <SplitButton dark>Request a quote</SplitButton>
               </div>
@@ -363,20 +347,18 @@ export default function ProductDetail({ product: p, related }) {
                 <RackBlueprint height={s.height} layers={s.layersPerRack} load={s.loadPerLayer} />
                 <figcaption className="text-[0.72rem] text-muted-2">{s.layersPerRack ? "Drawn from the listed height and layers." : "Layer count in the drawing is illustrative."}</figcaption>
               </figure>
-<div className="flex flex-col justify-start gap-6 self-start rounded-lg border border-solid border-line bg-[#f3f5f8] p-4 min-[1030px]:sticky min-[961px]:top-[110px] max-[720px]:grid max-[720px]:grid-cols-2 max-[720px]:gap-3 max-[720px]:p-3">
-  {highlights.map(({ Icon, title, text }, k) => (
-    <div
-      key={title}
-      className={`flex items-start gap-4 max-[720px]:flex-col max-[720px]:gap-2 max-[720px]:rounded-[14px] max-[720px]:bg-white max-[720px]:p-3 ${k >= 4 ? "max-[720px]:hidden" : ""}`}
-    >
-      <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-circle max-[720px]:h-10 max-[720px]:w-10 ${hlTints[k % hlTints.length]}`} aria-hidden="true"><Icon size={22} strokeWidth={2} /></span>
-      <div>
-        <strong className="block text-[0.95rem] font-bold leading-[1.25] max-[720px]:text-[0.82rem]">{title}</strong>
-        <p className="mt-1 text-[0.82rem] leading-[1.45] text-muted-2 max-[720px]:text-[0.72rem] max-[720px]:leading-[1.4]">{text}</p>
-      </div>
-    </div>
-  ))}
-</div>
+
+              <div className="flex flex-col justify-start gap-6 self-start rounded-lg border border-solid border-line bg-[#f3f5f8] p-4 min-[1030px]:sticky min-[961px]:top-[110px]">
+                {highlights.map(({ Icon, title, text }, k) => (
+                  <div key={title} className="flex items-start gap-4">
+                    <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-circle ${hlTints[k % hlTints.length]}`} aria-hidden="true"><Icon size={22} strokeWidth={2} /></span>
+                    <div>
+                      <strong className="block text-[0.95rem] font-bold leading-[1.25]">{title}</strong>
+                      <p className="mt-1 text-[0.82rem] leading-[1.45] text-muted-2">{text}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </Reveal>
         </section>
@@ -452,26 +434,35 @@ export default function ProductDetail({ product: p, related }) {
               <h2 className="text-[length:clamp(1.9rem,3.6vw,3rem)]">More like this</h2>
               <Link href="/products" className="inline-block cursor-pointer border-2 border-solid border-ink bg-transparent px-7 py-3.5 text-[1rem] font-semibold text-ink transition-[background,color] duration-[250ms] [font-family:inherit] hover:bg-ink hover:text-bg rounded-pill">All products</Link>
             </Reveal>
-<div className="grid grid-cols-[repeat(3,1fr)] gap-5 max-[960px]:grid-cols-[1fr_1fr] max-[720px]:gap-3">
-  {related.map((r, idx) => (
-    <Reveal key={r.id} i={idx} className={`h-full ${idx >= 4 ? "max-[720px]:hidden" : ""}`}>
-      <Link
-        href={`/products/${r.slug || r.id}`}
-        className="group/r flex h-full flex-col overflow-hidden rounded-[24px] border-2 border-solid border-ink bg-white transition-[transform,box-shadow] duration-[180ms] ease-out hover:-translate-y-1.5 hover:shadow-lift-hover max-[720px]:rounded-[16px]"
-      >
-        <div className="aspect-[4/3] w-full shrink-0 overflow-hidden border-b-[3px] border-solid border-safety bg-white">
-          <img className="h-full w-full object-cover transition-transform duration-[250ms] ease-out group-hover/r:scale-[1.06]" src={imageSrc(r.image)} alt={r.name} loading="lazy" />
-        </div>
-        <div className="relative flex min-h-[84px] flex-1 items-center bg-cool py-4 pl-5 pr-16 max-[720px]:min-h-[64px] max-[720px]:py-2.5 max-[720px]:pl-3 max-[720px]:pr-10">
-          <h3 className="font-body text-[1rem] font-bold leading-[1.3] tracking-normal max-[720px]:text-[0.8rem]">{r.name}</h3>
-          <span className="absolute right-[18px] top-1/2 grid h-[34px] w-[34px] -translate-y-1/2 place-items-center rounded-circle border border-solid border-line bg-white transition-[background] duration-[180ms] group-hover/r:border-safety group-hover/r:bg-safety max-[720px]:right-2 max-[720px]:h-7 max-[720px]:w-7" aria-hidden="true">
-            <Arrow />
-          </span>
-        </div>
-      </Link>
-    </Reveal>
-  ))}
-</div>
+            <div className="grid grid-cols-[repeat(3,1fr)] gap-5 max-[720px]:grid-cols-[1fr] max-[960px]:grid-cols-[1fr_1fr]">
+              {related.map((r, idx) => (
+                <Reveal key={r.id} i={idx} className="h-full">
+                  <Link
+                    href={`/products/${r.slug || r.id}`}
+                    className="group/r flex h-full flex-col overflow-hidden rounded-[24px] border-2 border-solid border-ink bg-white transition-[transform,box-shadow] duration-[180ms] ease-out hover:-translate-y-1.5 hover:shadow-lift-hover"
+                  >
+                    <div className="aspect-[4/3] w-full shrink-0 overflow-hidden border-b-[3px] border-solid border-safety bg-white">
+                      <img
+                        className="h-full w-full object-cover transition-transform duration-[250ms] ease-out 
+                        group-hover/r:scale-[1.06]"
+                        src={imageSrc(r.image)}
+                        alt={r.name}
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="relative flex min-h-[84px] flex-1 items-center bg-cool py-4 pl-5 pr-16">
+                      <h3 className="font-body text-[1rem] font-bold leading-[1.3] tracking-normal">{r.name}</h3>
+                      <span
+                        className="absolute right-[18px] top-1/2 grid h-[34px] w-[34px] -translate-y-1/2 place-items-center rounded-circle border border-solid border-line bg-white transition-[background] duration-[180ms] group-hover/r:border-safety group-hover/r:bg-safety"
+                        aria-hidden="true"
+                      >
+                        <Arrow />
+                      </span>
+                    </div>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
           </section>
         )}
 

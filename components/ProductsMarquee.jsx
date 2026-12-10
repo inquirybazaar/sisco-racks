@@ -4,7 +4,7 @@ const MinimumOrderMarquee = () => {
     const items = Array(8).fill("Minimum Order: 15 Units");
 
     return (
-        <div className="w-full overflow-hidden bg-[#0A2457] py-3 mt-4">
+        <div className="w-full overflow-hidden bg-[#0A2457] py-3 my-4">
             <div className="flex w-max animate-marquee">
                 {[...items, ...items].map((item, index) => (
                     <div
