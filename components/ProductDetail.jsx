@@ -22,8 +22,8 @@ const UP = "absolute bottom-0 top-0 w-4 bg-blue bg-[radial-gradient(circle,var(-
 const THUMB = "relative h-[84px] w-[84px] cursor-pointer rounded-[14px] border-2 border-solid bg-white p-1 transition-[transform,box-shadow,border-color] duration-[180ms] ease-out hover:-translate-y-[5px] max-[720px]:h-16 max-[720px]:w-16"
 const ARROW = "absolute top-1/2 z-[2] -mt-[21px] grid h-[42px] w-[42px] cursor-pointer place-items-center rounded-circle border-2 border-solid border-ink bg-white text-ink transition-[background,color] duration-[180ms] hover:bg-ink hover:text-white"
 const CARD = "rounded-[24px] border border-solid border-line bg-white shadow-[0_6px_24px_rgba(38,58,75,0.06)]"
-const BTN = "inline-flex items-center justify-center gap-2.5 rounded-[12px] border-2 border-solid border-blue bg-white px-7 py-3.5 text-[1rem] font-bold text-ink transition-[background,color] duration-[200ms] [font-family:inherit] hover:bg-blue hover:text-white"
-const WBTN = "inline-flex items-center justify-center gap-2.5 rounded-[12px] border-2 border-solid border-green !bg-green px-7 py-3.5 text-[1rem] font-bold text-white transition-[background,color] duration-[200ms] [font-family:inherit] hover:bg-white hover:text-green"
+const BTN = "inline-flex items-center justify-center gap-2.5 rounded-[12px] border-2 border-solid border-[#dc2626] bg-[#dc2626] px-7 py-3.5 text-[1rem] font-bold text-white transition-all duration-200 [font-family:inherit] hover:border-[#b91c1c] hover:bg-[#b91c1c] hover:text-white hover:shadow-lg"
+const WBTN = "inline-flex items-center justify-center gap-2.5 rounded-[12px] border-2 border-solid border-green !bg-[#1f8a3b] px-7 py-3.5 text-[1rem] font-bold text-white transition-[background,color] duration-[200ms] [font-family:inherit] hover:bg-white hover:text-green"
 const TILE_LABEL = "block text-[0.72rem] font-semibold uppercase tracking-[0.04em]"
 const TILE_VALUE = "mt-0.5 block font-display text-[1.45rem] font-bold leading-[1.15] text-ink"
 const labels = {
@@ -209,10 +209,10 @@ export default function ProductDetail({ product: p, related }) {
             <span>/</span>
             <span aria-current="page">{p.name}</span>
           </motion.nav>
-          <motion.h1 className="mt-3.5 max-w-[16ch] text-[length:clamp(2.6rem,6vw,5rem)]" initial={{ opacity: 0, y: 34 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1 }}>
+          <motion.h1 className="mt-3.5 max-w-[16ch] text-[length:clamp(2.6rem,6vw,3rem)]" initial={{ opacity: 0, y: 34 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1 }}>
             {p.name}
           </motion.h1>
-          <motion.div className="mt-[18px] flex flex-wrap gap-2.5" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>
+          <motion.div className="mt-[14px] flex flex-wrap gap-2.5" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>
             {s.height && <span className="rounded-pill border-[1.5px] border-solid border-line bg-white/[0.85] px-4 py-[7px] text-[0.82rem] font-semibold">{s.height} tall</span>}
           </motion.div>
         </div>
@@ -224,7 +224,7 @@ export default function ProductDetail({ product: p, related }) {
           <Gallery images={images} name={p.name} />
 
 
-<div className="hidden max-[720px]:order-1 max-[720px]:mx-5 max-[720px]:mt-5 max-[720px]:block">
+<div className="hidden max-[720px]:order-2 max-[720px]:mx-5 max-[720px]:mt-5 max-[720px]:block">
   <h4 className="text-center text-lg font-bold capitalize !text-[23px]">
     Planning a bulk order? Get free instant quote.
   </h4>
@@ -238,9 +238,9 @@ export default function ProductDetail({ product: p, related }) {
               {p.description}
             </motion.p>
   
-
-       <MinimumOrderMarquee/>
-         
+<div className="hidden max-[720px]:order-1 max-[720px]:mx-5 max-[720px]:mt-5 max-[720px]:block">
+  <MinimumOrderMarquee />
+</div>
 
             <motion.div className="mt-6 grid grid-cols-[repeat(3,1fr)] gap-3 max-[1280px]:grid-cols-[1fr] min-[721px]:max-[960px]:grid-cols-[repeat(3,1fr)] max-[720px]:order-2 max-[720px]:mx-5 max-[720px]:grid-cols-[1fr]" variants={rise} custom={3} initial="hidden" animate="show">
               <div className="flex items-center gap-4 rounded-[18px] bg-[#fdf3dc] px-5 py-4">
@@ -266,10 +266,17 @@ export default function ProductDetail({ product: p, related }) {
               </div>
             </motion.div>
 
-               <motion.h3 className="py-3 capitalize text-center md:text-left hidden md:block ">planning a bulk order ? get free instant quote.</motion.h3>
-
-            <motion.div className="mt-5 flex flex-wrap items-center gap-3 max-[720px]:order-1 max-[720px]:mx-5" variants={rise} custom={4} initial="hidden" animate="show">
-              <div onClickCapture={openQuote}>
+<motion.h3 className="!hidden border-0 py-3 text-center capitalize text-black outline-none md:text-left 
+md:!block max-[720px]:order-3 max-[720px]:mx-5 max-[720px]:mt-5 max-[720px]:block">
+  Planning a bulk order? Get free instant quote.
+</motion.h3>
+<motion.div
+  className="mt-5 flex flex-wrap items-center gap-3 max-[720px]:order-4 max-[720px]:mx-5"
+  variants={rise}
+  custom={4}
+  initial="hidden"
+  animate="show"
+>              <div onClickCapture={openQuote}>
                 <SplitButton dark>Request a quote</SplitButton>
               </div>
               {c.whatsapp && (
