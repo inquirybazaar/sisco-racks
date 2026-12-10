@@ -195,7 +195,7 @@ export default function ProductDetail({ product: p, related }) {
 
   const highlights = (p.highlights?.length
     ? p.highlights.map((h, k) => ({ Icon: hlIcons[k % hlIcons.length], title: h.title, text: h.text }))
-    : defaultHighlights) 
+    : defaultHighlights)
 
   return (
     <MotionConfig reducedMotion="user">
