@@ -39,7 +39,7 @@ export default async function ProductPage({ params }) {
   if (cat) {
     return (
       <>
-        <ProductHead title="Racks and shelving" text="Filter by type, then send us the models you want and your bay sizes for a fixed quote." />
+        <ProductHead title={cat.name} text="Filter by type, then send us the models you want and your bay sizes for a fixed quote." />
         <ProductGrid category={cat.id} />
         <CTA />
       </>
@@ -47,6 +47,6 @@ export default async function ProductPage({ params }) {
   }
   const product = find(slug)
   if (!product) notFound()
-  const related = products.filter((p) => p.id !== product.id && p.cat === product.cat).slice(0, 3)
+  const related = products.filter((p) => p.id !== product.id && p.cat === product.cat).slice(0, 4)
   return <ProductDetail product={product} related={related} />
 }

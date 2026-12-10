@@ -3,10 +3,23 @@ import SlottedAngleRacks from './SlottedAngleRacks';
 import { indianCities } from '@/lib/city';  
 import { redirect } from 'next/navigation';
 
+const formatCity = (location) =>
+    location.replaceAll('-', ' ').replace(/\b\w/g, char => char.toUpperCase());
+
 export async function generateStaticParams() {
     return indianCities.map((location) => ({
         location,
     }));
+}
+
+export async function generateMetadata({ params }) {
+    const { location } = await params;
+    const city = formatCity(location);
+
+    return {
+        title: `Slotted Angle Racks in ${city} | Sisco Steel Products`,
+        description: `Looking for slotted angle racks in ${city}? Sisco Steel Products makes heavy-duty MS racks for warehouses, shops and stores. Get a free quote.`,
+    };
 }
 
 export default async function Page({ params }) {
@@ -14,12 +27,10 @@ export default async function Page({ params }) {
 
      if (!indianCities.includes(location)) {
         redirect('/');
-    }
+    }   
 
 
-    const city = location
-        .replaceAll('-', ' ')
-        .replace(/\b\w/g, char => char.toUpperCase());
+    const city = formatCity(location);
 
     return (
         <>

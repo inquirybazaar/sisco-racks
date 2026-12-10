@@ -189,7 +189,7 @@ const statistics = [
                 <strong className="font-bold text-[#203070]">
                   Sisco Steel Products
                 </strong>{" "}
-                makes slotted angle racks at our factory and showroom
+                makes <a className="font-bold hover:underline" href="/products/slotted-angle-racks">slotted angle racks</a> at our factory and showroom
                 in {city}.
                 We started in 2015 as a two-person welding bay.
                 Since then we have supplied more than{" "}

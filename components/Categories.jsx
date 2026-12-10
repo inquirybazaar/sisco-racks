@@ -8,18 +8,22 @@ import SplitButton from "./SplitButton"
 import InstallationServicesModal from "./InstallationServicesModal"
 import { cardImg } from "@/lib/smImages"
 
-const WA_NUMBER = "917629827285"
+// const WA_NUMBER = "917629827285"
 
-const openWhatsApp = (e, message) => {
-  e.preventDefault()
-  e.stopPropagation()
-  window.open(
-    `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`,
-    "_blank",
-    "noopener,noreferrer"
-  )
-}
+// const openWhatsApp = (e, message) => {
+//   e.preventDefault()
+//   e.stopPropagation()
+//   window.open(
+//     `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`,
+//     "_blank",
+//     "noopener,noreferrer"
+//   )
+// }
 
+const waLink = () =>
+  `http://wa.me/917629827285`
+
+ 
 const paths = {
   design: (
     <>
@@ -220,78 +224,80 @@ export default function Categories() {
               onPointerLeave={end}
               onClickCapture={onClickCapture}
             >
-              {industries.map((s, i) => (
-                <motion.div
-                  key={s.id}
-                  className="flex-[0_0_min(320px,78%)] max-[720px]:flex-[0_0_92%] snap-start"
-                  variants={reduce ? still : item}
-                  custom={i}
-                  initial="hidden"
-                  animate={state}
-                >
-                  <Link
-                    href={s.action === "quote" ? "/products" : `/products/${s.slug}`}
-                    onClick={(e) => {
-                      if (s.action === "quote") {
-                        e.preventDefault()
-                        setQuote(true)
-                      }
-                    }}
-                    className="group/card block h-full select-none rounded-[20px] border border-solid border-line bg-[#e3e8ec] px-2 pb-[18px] pt-2 shadow-lift transition-[transform,box-shadow,border-color] duration-[180ms] ease-out hover:-translate-y-1.5 hover:border-safety hover:shadow-lift-hover"
-                    draggable={false}
-                  >
-                    <div className="h-[260px] overflow-hidden rounded-[14px] border-b-[3px] border-solid border-safety bg-[linear-gradient(135deg,#c5ced5,#e9edf0)]">
-                      <img
-                        className="pointer-events-none block h-full w-full object-fill transition-transform duration-[250ms] ease-out group-hover/card:scale-[1.06]"
-                        {...cardImg(s.image)}
-                        width={330}
-                        height={260}
-                        alt={s.title}
-                        draggable={false}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </div>
+{industries.map((s, i) => (
+  <motion.div
+    key={s.id}
+    className="flex-[0_0_min(320px,78%)] max-[720px]:flex-[0_0_92%] snap-start"
+    variants={reduce ? still : item}
+    custom={i}
+    initial="hidden"
+    animate={state}
+  >
+    <div className="group/card relative h-full select-none rounded-[20px] border border-solid border-line bg-[#e3e8ec] px-2 pb-[18px] pt-2 shadow-lift transition-[transform,box-shadow,border-color] duration-[180ms] ease-out hover:-translate-y-1.5 hover:border-safety hover:shadow-lift-hover">
+      {/* Product link: covers the whole card */}
+      <Link
+        href={s.action === "quote" ? "/products" : `/products/${s.slug}`}
+        onClick={(e) => {
+          if (s.action === "quote") {
+            e.preventDefault()
+            setQuote(true)
+          }
+        }}
+        className="absolute inset-0 z-[1] rounded-[20px]"
+        aria-label={s.title}
+        draggable={false}
+      />
 
-                    <span className="relative z-[2] -mt-[27px] mb-2 ml-4 grid h-[54px] w-[54px] place-items-center rounded-circle border-4 border-solid border-white bg-safety text-ink">
-                      <Icon name={s.icon} />
-                    </span>
+      <div className="h-[260px] overflow-hidden rounded-[14px] border-b-[3px] border-solid border-safety bg-[linear-gradient(135deg,#c5ced5,#e9edf0)]">
+        <img
+          className="pointer-events-none block h-full w-full object-fill transition-transform duration-[250ms] ease-out group-hover/card:scale-[1.06]"
+          {...cardImg(s.image)}
+          width={330}
+          height={260}
+          alt={s.title}
+          draggable={false}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
 
-                    <div className="flex items-end justify-between gap-3 px-3 text-left">
-                      <div className="min-w-0 flex-1">
-                        <h3 className="font-body text-[1rem] font-bold leading-[1.3] tracking-normal">{s.title}</h3>
-                        <p className="mt-1.5 line-clamp-2 text-[0.84rem] leading-[1.5] text-muted-2">{s.text}</p>
-                      </div>
+      <span className="relative -mt-[27px] mb-2 ml-4 grid h-[54px] w-[54px] place-items-center rounded-circle border-4 border-solid border-white bg-safety text-ink">
+        <Icon name={s.icon} />
+      </span>
 
-                      <div className="flex shrink-0 items-center gap-2.5">
-                        <span
-                          role="link"
-                          tabIndex={0}
-                          aria-label={`Chat on WhatsApp about ${s.title}`}
-                          title="Chat on WhatsApp"
-                          onPointerDown={(e) => e.stopPropagation()}
-                          onClick={(e) => openWhatsApp(e, `Hi, I'd like to know more about ${s.title}.`)}
-                          onKeyDown={(e) => {
-                            if (e.key === "Enter" || e.key === " ") openWhatsApp(e, `Hi, I'd like to know more about ${s.title}.`)
-                          }}
-                          className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-circle bg-[#25D366] text-white shadow-[0_6px_14px_rgba(37,211,102,0.4)] transition-transform duration-200 hover:scale-110"
-                        >
-                          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.21-8.23 8.21z" />
-                          </svg>
-                        </span>
+      <div className="flex items-end justify-between gap-3 px-3 text-left">
+        <div className="min-w-0 flex-1">
+          <h3 className="font-body text-[1rem] font-bold leading-[1.3] tracking-normal">{s.title}</h3>
+          <p className="mt-1.5 line-clamp-2 text-[0.84rem] leading-[1.5] text-muted-2">{s.text}</p>
+        </div>
 
-                        <span
-                          className="grid h-11 w-11 shrink-0 place-items-center rounded-circle border border-solid border-line bg-white text-ink transition-[background] duration-[180ms] ease-out group-hover/card:border-safety group-hover/card:bg-safety"
-                          aria-hidden="true"
-                        >
-                          <Arrow size={22} />
-                        </span>
-                      </div>
-                    </div>
-                  </Link>
-                </motion.div>
-              ))}
+        <div className="flex shrink-0 items-center gap-2.5">
+          {/* WhatsApp link: sits above the product link */}
+          <a
+            href={waLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Chat on WhatsApp about ${s.title}`}
+            title="Chat on WhatsApp"
+            draggable={false}
+            className="relative z-[2] grid h-11 w-11 shrink-0 place-items-center rounded-circle bg-[#25D366] text-white shadow-[0_6px_14px_rgba(37,211,102,0.4)] transition-transform duration-200 hover:scale-110"
+          >
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.21-8.23 8.21z" />
+            </svg>
+          </a>
+
+          <span
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-circle border border-solid border-line bg-white text-ink transition-[background] duration-[180ms] ease-out group-hover/card:border-safety group-hover/card:bg-safety"
+            aria-hidden="true"
+          >
+            <Arrow size={22} />
+          </span>
+        </div>
+      </div>
+    </div>
+  </motion.div>
+))}
             </div>
           </div>
 

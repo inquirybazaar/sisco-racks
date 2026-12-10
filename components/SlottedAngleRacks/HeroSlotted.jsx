@@ -61,7 +61,7 @@ export default function HeroSlotted({city}) {
           <h1
             className="max-w-[900px] text-4xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-7xl "
           >
-            Slotted Angle Racks in {city}
+             Slotted Angle Racks Manufacturer & Supplier <br className="md:hidden " /> in {city}
             
           </h1>
 

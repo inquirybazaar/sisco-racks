@@ -86,27 +86,22 @@ export default function SupermarketAbout({city}) {
               variants={fadeUp}
               className="mt-7 text-[15px] leading-7 text-[#626B7A] sm:text-base sm:leading-8"
             >
-              Sisco Steel Products makes supermarket and display racks at our
-              factory in {city}. From a
-              200 sq ft kirana shop to a multi-aisle supermarket, we plan the
-              layout, make the racks and fit them in your store.
+              Sisco Steel Products makes <a className="font-bold hover:underline" href="/products/supermarket-racks">supermarket display racks</a>  and other store racks at our factory in {city}. From a 200 sq ft kirana shop to a multi-aisle supermarket, we plan the layout, make the racks and fit them in your store.
+
             </motion.p>
 
             <motion.p
               variants={fadeUp}
               className="mt-4 text-[15px] leading-5 text-[#626B7A] sm:text-base sm:leading-6"
             >
-              Tell us your store size and what you sell. We suggest how many
-              wall, centre and corner racks fit, where the aisles go, and which
-              shelf loads suit your stock.
+              Tell us your store size and what you sell. We suggest how many wall, centre and corner racks fit, where the aisles go, and which shelf loads suit your stock. Every <span className="font-bold">supermarket display rack</span> is planned around your products, not a standard template.
             </motion.p>
 
             <motion.p
               variants={fadeUp}
               className="mt-4 text-[15px] leading-7 text-[#626B7A] sm:text-base sm:leading-8"
             >
-              We supply a few units for a kirana shop as readily as a full
-              store fit-out.
+             We supply a few units for a kirana shop as readily as a full store fit-out.
             </motion.p>
 
             {/* OPTIONAL NO MOQ NOTE - ENABLE AFTER CONFIRMATION */}
