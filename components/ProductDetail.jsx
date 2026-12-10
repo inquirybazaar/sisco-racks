@@ -23,6 +23,7 @@ const THUMB = "relative h-[84px] w-[84px] cursor-pointer rounded-[14px] border-2
 const ARROW = "absolute top-1/2 z-[2] -mt-[21px] grid h-[42px] w-[42px] cursor-pointer place-items-center rounded-circle border-2 border-solid border-ink bg-white text-ink transition-[background,color] duration-[180ms] hover:bg-ink hover:text-white"
 const CARD = "rounded-[24px] border border-solid border-line bg-white shadow-[0_6px_24px_rgba(38,58,75,0.06)]"
 const BTN = "inline-flex items-center justify-center gap-2.5 rounded-[12px] border-2 border-solid border-blue bg-white px-7 py-3.5 text-[1rem] font-bold text-ink transition-[background,color] duration-[200ms] [font-family:inherit] hover:bg-blue hover:text-white"
+const WBTN = "inline-flex items-center justify-center gap-2.5 rounded-[12px] border-2 border-solid border-green !bg-green px-7 py-3.5 text-[1rem] font-bold text-white transition-[background,color] duration-[200ms] [font-family:inherit] hover:bg-white hover:text-green"
 const TILE_LABEL = "block text-[0.72rem] font-semibold uppercase tracking-[0.04em]"
 const TILE_VALUE = "mt-0.5 block font-display text-[1.45rem] font-bold leading-[1.15] text-ink"
 const labels = {
@@ -224,9 +225,9 @@ export default function ProductDetail({ product: p, related }) {
 
 
 <div className="hidden max-[720px]:order-1 max-[720px]:mx-5 max-[720px]:mt-5 max-[720px]:block">
-  <h3 className="text-center text-lg font-bold capitalize !text-[17px]">
+  <h4 className="text-center text-lg font-bold capitalize !text-[23px]">
     Planning a bulk order? Get free instant quote.
-  </h3>
+  </h4>
 </div>
           <div className="max-[720px]:contents">
             <motion.div className="flex flex-wrap items-center justify-between gap-3 max-[720px]:order-5 max-[720px]:mx-5 max-[720px]:mt-10" variants={rise} custom={0} initial="hidden" animate="show">
@@ -265,7 +266,7 @@ export default function ProductDetail({ product: p, related }) {
               </div>
             </motion.div>
 
-               <motion.h3 className="py-3 capitalize text-center md:text-left hidden md:block">planning a bulk order ? get free instant quote.</motion.h3>
+               <motion.h3 className="py-3 capitalize text-center md:text-left hidden md:block ">planning a bulk order ? get free instant quote.</motion.h3>
 
             <motion.div className="mt-5 flex flex-wrap items-center gap-3 max-[720px]:order-1 max-[720px]:mx-5" variants={rise} custom={4} initial="hidden" animate="show">
               <div onClickCapture={openQuote}>
@@ -273,7 +274,7 @@ export default function ProductDetail({ product: p, related }) {
               </div>
               {c.whatsapp && (
                 <a
-                  className={BTN}
+                  className={WBTN}
                   href={waHref}
                   target="_blank"
                   rel="noreferrer"
