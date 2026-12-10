@@ -16,6 +16,7 @@ import {
 } from "lucide-react"
 import { FaWhatsapp } from "react-icons/fa"
 import { handleCallClick, handleWhatsappClick } from "@/lib/tracking"
+import MinimumOrderMarquee from "./ProductsMarquee"
 
 const UP = "absolute bottom-0 top-0 w-4 bg-blue bg-[radial-gradient(circle,var(--panel)_2.5px,transparent_3.5px)] bg-[length:16px_24px] bg-[position:center_6px]"
 const THUMB = "relative h-[84px] w-[84px] cursor-pointer rounded-[14px] border-2 border-solid bg-white p-1 transition-[transform,box-shadow,border-color] duration-[180ms] ease-out hover:-translate-y-[5px] max-[720px]:h-16 max-[720px]:w-16"
@@ -229,6 +230,10 @@ export default function ProductDetail({ product: p, related }) {
             <motion.p className="mt-5 max-w-[62ch] text-[1.05rem] leading-[1.6] text-muted max-[720px]:order-6 max-[720px]:mx-5" variants={rise} custom={2} initial="hidden" animate="show">
               {p.description}
             </motion.p>
+  
+
+       <MinimumOrderMarquee/>
+         
 
             <motion.div className="mt-6 grid grid-cols-[repeat(3,1fr)] gap-3 max-[1280px]:grid-cols-[1fr] min-[721px]:max-[960px]:grid-cols-[repeat(3,1fr)] max-[720px]:order-2 max-[720px]:mx-5 max-[720px]:grid-cols-[1fr]" variants={rise} custom={3} initial="hidden" animate="show">
               <div className="flex items-center gap-4 rounded-[18px] bg-[#fdf3dc] px-5 py-4">
@@ -241,7 +246,7 @@ export default function ProductDetail({ product: p, related }) {
               <div className="flex items-center gap-4 rounded-[18px] bg-[#e3effd] px-5 py-4">
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-circle bg-[#cfe2fa] text-blue"><FileText size={26} strokeWidth={2.2} /></span>
                 <div>
-                  <small className={`${TILE_LABEL} text-blue`}>Minimum order</small>
+                  <small className={`${TILE_LABEL} text-blue font-semibold`}>Minimum order</small>
                   <b className={TILE_VALUE}>{p.moq}</b>
                 </div>
               </div>
@@ -253,6 +258,8 @@ export default function ProductDetail({ product: p, related }) {
                 </div>
               </div>
             </motion.div>
+
+               <motion.h3 className="py-3 capitalize text-center md:text-left">planning a bulk order ? get free instant quote.</motion.h3>
 
             <motion.div className="mt-5 flex flex-wrap items-center gap-3 max-[720px]:order-2 max-[720px]:mx-5" variants={rise} custom={4} initial="hidden" animate="show">
               <div onClickCapture={openQuote}>
