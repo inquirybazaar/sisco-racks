@@ -238,7 +238,7 @@ export default function ProductDetail({ product: p, related }) {
               {p.description}
             </motion.p>
   
-<div className="hidden max-[720px]:order-1 max-[720px]:mx-5 max-[720px]:mt-5 max-[720px]:block">
+<div className="max-[720px]:order-1 max-[720px]:mx-5 max-[720px]:mt-5 max-[720px]:block">
   <MinimumOrderMarquee />
 </div>
 
