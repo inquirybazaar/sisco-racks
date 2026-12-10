@@ -271,7 +271,7 @@ md:!block max-[720px]:order-3 max-[720px]:mx-5 max-[720px]:mt-5 max-[720px]:bloc
   Planning a bulk order? Get free instant quote.
 </motion.h3>
 <motion.div
-  className="mt-5 flex flex-wrap items-center gap-3 max-[720px]:order-4 max-[720px]:mx-5"
+  className="mt-5 flex flex-wrap items-center gap-3 max-[720px]:order-3 max-[720px]:mx-5"
   variants={rise}
   custom={4}
   initial="hidden"
