@@ -9,6 +9,16 @@ export async function generateStaticParams() {
     }));
 }
 
+const SITE_URL = "https://www.siscosteelproducts.com";
+
+// The SEO sheet lists a canonical for the Delhi mezzanine page only,
+// so no canonical is set for the other cities.
+export async function generateMetadata({ params }) {
+    const { location } = await params;
+    if (location !== 'delhi') return {};
+    return { alternates: { canonical: `${SITE_URL}/delhi/mezzanine-floors` } };
+}
+
 export default async function Page({ params }) {
     const { location } = await params;
 

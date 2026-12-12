@@ -3,7 +3,7 @@ import ContactForm from "@/components/ContactForm"
 import Map from "@/components/Map"
 import { pageSeo } from "@/lib/seo"
 
-export const metadata = { title: pageSeo.contact.title, description: pageSeo.contact.description }
+export const metadata = { title: pageSeo.contact.title, description: pageSeo.contact.description, alternates: { canonical: "https://www.siscosteelproducts.com/contact" } }
 
 export default function Contact() {
   return (

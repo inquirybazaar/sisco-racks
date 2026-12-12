@@ -10,6 +10,7 @@ import Script from "next/script"
 import HideOnInquiry from "@/landing components/HideonInqury"
 import StickyContactBar from "@/landing components/StickyContactBar"
 import InquiryPopup from "@/landing components/InquiryPopup"
+import HomeCanonical from "@/components/HomeCanonical"
 
 const display = Barlow_Condensed({
   subsets: ["latin"],
@@ -280,6 +281,7 @@ export default function RootLayout({ children }) {
     >
       
 <head>
+  <HomeCanonical />
   {/* <link
     rel="preload"
     as="image"

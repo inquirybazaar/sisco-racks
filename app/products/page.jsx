@@ -7,6 +7,7 @@ import { pageSeo } from "@/lib/seo"
 export const metadata = {
   title: pageSeo.products.title,
   description: pageSeo.products.description,
+  alternates: { canonical: "https://www.siscosteelproducts.com/products" },
 }
 
 export default function Products() {

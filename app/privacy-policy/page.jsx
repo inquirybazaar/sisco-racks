@@ -1,5 +1,7 @@
 
 
+export const metadata = { alternates: { canonical: "https://www.siscosteelproducts.com/privacy-policy" } }
+
 export default function PrivacyPolicyPage() {
   const sections = [
     {
