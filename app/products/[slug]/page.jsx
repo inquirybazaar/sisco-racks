@@ -7,6 +7,8 @@ import ProductHead from "@/components/ProductHead"
 import CTA from "@/components/Cta"
 import { productSeo, categorySeo } from "@/lib/seo"
 
+const SITE_URL = "https://www.siscosteelproducts.com"
+
 const find = (slug) => products.find((p) => (p.slug || p.id) === slug)
 // /products/slotted-angle-racks, /products/mezzanine-floors ... are category listings.
 // Category slugs take priority, so no product may reuse one of them.
@@ -24,13 +26,14 @@ export async function generateMetadata({ params }) {
   const cat = findCategory(slug)
   if (cat) {
     const seo = categorySeo[cat.id]
-    return { title: seo.title, description: seo.description }
+    return { title: seo.title, description: seo.description, alternates: { canonical: `${SITE_URL}/products/${slug}` } }
   }
   const p = find(slug)
   if (!p) return { title: "Product not found" }
   const seo = productSeo[p.slug || p.id]
-  if (seo) return { title: seo.title, description: seo.description }
-  return { title: `${p.name} | Rackwell Steel`, description: p.description.slice(0, 155) }
+  const alternates = { canonical: `${SITE_URL}/products/${slug}` }
+  if (seo) return { title: seo.title, description: seo.description, alternates }
+  return { title: `${p.name} | Rackwell Steel`, description: p.description.slice(0, 155), alternates }
 }
 
 export default async function ProductPage({ params }) {

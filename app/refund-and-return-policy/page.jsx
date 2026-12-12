@@ -1,5 +1,7 @@
 
 
+export const metadata = { alternates: { canonical: "https://www.siscosteelproducts.com/refund-and-return-policy" } }
+
 export default function ReturnRefundPolicyPage() {
   const sections = [
     {

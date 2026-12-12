@@ -1,4 +1,6 @@
 
+export const metadata = { alternates: { canonical: "https://www.siscosteelproducts.com/shipping-policy" } }
+
 export default function ShippingPolicy() {
   const sections = [
     {

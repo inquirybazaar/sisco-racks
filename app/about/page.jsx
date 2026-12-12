@@ -7,7 +7,7 @@ import WhyChooseUs from "@/components/WhyChooseUs"
 import { aboutPageAbout, aboutWhyChoose } from "@/lib/aboutContent"
 import { pageSeo } from "@/lib/seo"
 
-export const metadata = { title: pageSeo.about.title, description: pageSeo.about.description }
+export const metadata = { title: pageSeo.about.title, description: pageSeo.about.description, alternates: { canonical: "https://www.siscosteelproducts.com/about" } }
 
 const NAVY = "#0b1a40"
 const YELLOW = "#f5b800"
