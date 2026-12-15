@@ -7,14 +7,33 @@ export const revalidate = 60
 const plainText = (html = "") => html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim()
 
 export async function generateMetadata({ params }) {
-  const { slug } = await params
-  const blog = await getBlog(slug)
-  if (!blog) return {}
+  const { slug } = await params;
+  const blog = await getBlog(slug);
+
+  if (!blog) return {};
+
+  const canonicalUrl = `https://www.siscosteelproducts.com/blogs/${slug}`;
+
   return {
     title: blog.metaTitle || `${blog.title} | Sisco Steel`,
-    description: blog.metaDescription || plainText(blog.content).slice(0, 160),
-    openGraph: { images: [blog.image] },
-  }
+
+    description:
+      blog.metaDescription || plainText(blog.content).slice(0, 160),
+
+    alternates: {
+      canonical: canonicalUrl,
+    },
+
+    openGraph: {
+      title: blog.metaTitle || `${blog.title} | Sisco Steel`,
+      description:
+        blog.metaDescription || plainText(blog.content).slice(0, 160),
+      url: canonicalUrl,
+      images: [blog.image],
+      type: "article",
+      siteName: "Sisco Steel",
+    },
+  };
 }
 
 export default async function BlogDetailPage({ params }) {
