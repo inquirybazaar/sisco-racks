@@ -3,6 +3,7 @@
 import { useState } from "react"
 import SplitButton from "./SplitButton"
 import { submitEnquiry } from "@/lib/submitEnquiry"
+import TopBar from "./TopBar"
 
 const SERVICE_LABELS = {
   slotted: "Slotted Angle Racks",
@@ -56,6 +57,7 @@ export default function QueryForm({ className = "" }) {
   }
 
   return (
+    <>
     <section id="contact" className={`mx-11 my-10 overflow-hidden rounded-[36px] border-2 border-solid border-ink bg-panel max-[960px]:mx-3 max-[960px]:mb-6 max-[960px]:mt-0 max-[960px]:rounded-[28px] ${className}`}>
       <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] max-[960px]:grid-cols-[minmax(0,1fr)]">
         {/* Info panel (compact on mobile: badge + heading only) */}
@@ -141,5 +143,7 @@ export default function QueryForm({ className = "" }) {
         </form>
       </div>
     </section>
+    <TopBar/>
+    </>
   )
 }
