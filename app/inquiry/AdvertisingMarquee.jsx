@@ -88,6 +88,16 @@ export default function AdvertisingMarquee() {
           top: 2rem;
         }
       `}</style>
+            <style jsx global>{`
+        /* Make room for the fixed marquee so it does not cover the top bar */
+        body:has(.advertising-marquee) {
+          padding-top: 2rem;
+        }
+
+        body:has(.advertising-marquee) header {
+          top: 2rem;
+        }
+      `}</style>
     </section>
   );
 }

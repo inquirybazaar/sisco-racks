@@ -2,7 +2,7 @@
 
 export default function BottomMarquee() {
   return (
-<section className="bottom-marquee-section fixed bottom-[calc(var(--contact-bar-h,64px)+env(safe-area-inset-bottom,0px))] left-0 z-[9999] flex h-8 w-full items-center overflow-hidden bg-gradient-to-r from-[#101a3b] via-[#1c3077] to-[#101a3b]">
+<section className="bottom-marquee-section fixed bottom-[calc(var(--contact-bar-h,64px)+env(safe-area-inset-bottom,0px))] min-[768px]:bottom-0 left-0 z-[9999] flex h-8 w-full items-center overflow-hidden bg-gradient-to-r from-[#101a3b] via-[#1c3077] to-[#101a3b]">
 
       {/* Edge Fade */}
       <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#101a3b] to-transparent md:w-24" />

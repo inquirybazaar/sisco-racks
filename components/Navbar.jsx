@@ -21,9 +21,6 @@ const GST_NUMBER = "07BEJPR8561K1ZR"
 
 export default function Navbar() {
   const path = usePathname()
-  if (path === "/inquiry") {
-    return null
-  }
   const [open, setOpen] = useState(false)
   const [drop, setDrop] = useState(false)
   const [productquote, setProductquote] = useState(false)
@@ -45,6 +42,11 @@ export default function Navbar() {
     setOpen(false)
     setDrop(false)
     setProductquote(true)
+  }
+
+  // Must stay below all hooks: hooks have to run in the same order on every render.
+  if (path === "/inquiry") {
+    return null
   }
 
   return (
