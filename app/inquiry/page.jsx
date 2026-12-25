@@ -15,6 +15,7 @@ import StickyContactBar from "@/landing components/StickyContactBar"
 import Navbar from "@/components/Navbar"
 import Navbar2 from "@/landing components/Navbar2"
 import AdvertisingMarquee from "./AdvertisingMarquee"
+import BottomMarquee from "./BottomMarquee"
 
 
 export const metadata = { title: pageSeo.home.title, description: pageSeo.home.description }
@@ -36,6 +37,7 @@ export default function inquiry() {
       <Testimonials/>
       {/* <Faq /> */}
       <QueryForm/>
+      <BottomMarquee/>
       <StickyContactBar />
     </>
   )

@@ -7,31 +7,26 @@ import Script from "next/script"
 
 export default function RootLayout({ children }) {
     return (
-        <html
-            lang="en"
-            
-        >
-
+        <html lang="en">
             <head>
+                {/* Google Tag Manager */}
+                <Script
+                    id="google-tag-manager"
+                    src="https://www.googletagmanager.com/gtm.js?id=GTM-5K9LF3KN"
+                    strategy="afterInteractive"
+                />
 
-{/* Google Tag Manager */}
-<Script
-  id="google-tag-manager"
-  src="https://www.googletagmanager.com/gtm.js?id=GTM-5K9LF3KN"
-  strategy="afterInteractive"
-/>
-
-<Script
-  id="google-analytics-init"
-  strategy="afterInteractive"
-  dangerouslySetInnerHTML={{
-    __html: `
+                <Script
+                    id="google-analytics-init"
+                    strategy="afterInteractive"
+                    dangerouslySetInnerHTML={{
+                        __html: `
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
     `,
-  }}
-/>
+                    }}
+                />
 
 
                 {/* Google Analytics*/}
@@ -50,10 +45,10 @@ export default function RootLayout({ children }) {
             </head>
 
             <body className="bg-bg font-body leading-[1.6] text-ink overflow-x-hidden">
-                <Navbar/>
+                <Navbar />
 
 
-                <main className="relative z-[1] overflow-x-clip">{children}</main>
+                <main className="relative overflow-x-clip">{children}</main>
 
 
             </body>
