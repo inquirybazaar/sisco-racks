@@ -18,7 +18,7 @@ const textCls = "overflow-hidden text-ellipsis whitespace-nowrap"
 
 export default function TopBar() {
   return (
-    <div className="relative  bg-[#cdcdcd] text-[0.82rem] font-semibold text-ink max-[720px]:rounded-b-[14px] max-[720px]:text-[0.74rem]">
+    <div className="relative z-[31] bg-[#cdcdcd] text-[0.82rem] font-semibold text-ink max-[720px]:rounded-b-[14px] max-[720px]:text-[0.74rem]">
       <div className="flex min-h-9 items-center justify-between gap-4 px-11 py-1.5 max-[720px]:px-3">
         <div className="flex min-w-0 items-center gap-[26px] max-[720px]:w-full max-[720px]:justify-between max-[720px]:gap-2.5">
           <a href={`tel:${contact.phoneHref}`} className={linkCls}>

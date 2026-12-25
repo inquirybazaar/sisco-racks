@@ -316,7 +316,7 @@ export default function Categories() {
 
                         {/* Description - Hidden on Mobile */}
                         <p className="mt-1.5 line-clamp-2 text-[0.84rem] leading-[1.5] text-muted-2 max-[720px]:hidden">
-                          {s.text}
+                         Contact Us for Bulk Orders Only.
                         </p>
                       </div>
 
