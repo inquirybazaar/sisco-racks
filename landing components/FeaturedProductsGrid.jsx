@@ -157,9 +157,9 @@ export default function FeaturedProductsGrid({ products: featured = [] }) {
       {p.name}
     </h3>
 
-    <p className="mt-1 text-[0.84rem] leading-[1.45] text-slate-500">
-      Contact Us for Bulk Orders Only.
-    </p>
+   <p className="mt-1 text-[0.84rem] leading-[1.45] text-slate-500 max-[540px]:text-[0.58rem] max-[400px]:text-[0.52rem]">
+  Contact Us for Bulk Orders Only.
+</p>
   </div>
 </Link>
 

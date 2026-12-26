@@ -19,7 +19,7 @@ export default function BottomMarquee() {
             {Array.from({ length: 8 }).map((_, index) => (
               <span
                 key={index}
-                className="shrink-0 whitespace-nowrap px-5 font-serif text-[11px] font-semibold uppercase tracking-[2px] text-[#101a3b]"
+                className="shrink-0 whitespace-nowrap px-5 font-serif text-[11px] font-semibold uppercase tracking-[2px] text-[#101a3b] "
               >
                 Contact Us for Bulk Orders Only.
               </span>
