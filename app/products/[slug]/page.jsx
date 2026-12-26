@@ -6,6 +6,7 @@ import ProductGrid from "@/components/ProductGrid"
 import ProductHead from "@/components/ProductHead"
 import CTA from "@/components/Cta"
 import { productSeo, categorySeo } from "@/lib/seo"
+import { productOg } from "@/lib/og"
 
 const SITE_URL = "https://www.siscosteelproducts.com"
 
@@ -26,14 +27,15 @@ export async function generateMetadata({ params }) {
   const cat = findCategory(slug)
   if (cat) {
     const seo = categorySeo[cat.id]
-    return { title: seo.title, description: seo.description, alternates: { canonical: `${SITE_URL}/products/${slug}` } }
+    return { title: seo.title, description: seo.description, alternates: { canonical: `${SITE_URL}/products/${slug}` }, openGraph: productOg(slug) }
   }
   const p = find(slug)
   if (!p) return { title: "Product not found" }
   const seo = productSeo[p.slug || p.id]
   const alternates = { canonical: `${SITE_URL}/products/${slug}` }
-  if (seo) return { title: seo.title, description: seo.description, alternates }
-  return { title: `${p.name} | Rackwell Steel`, description: p.description.slice(0, 155), alternates }
+  const openGraph = productOg(slug)
+  if (seo) return { title: seo.title, description: seo.description, alternates, openGraph }
+  return { title: `${p.name} | Rackwell Steel`, description: p.description.slice(0, 155), alternates, openGraph }
 }
 
 export default async function ProductPage({ params }) {

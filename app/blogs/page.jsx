@@ -1,10 +1,13 @@
 import PageHead from "@/components/PageHead"
 import { pageSeo } from "@/lib/seo"
+import { pageOg } from "@/lib/og"
 import BlogPage from "@/components/BlogPage"
 
 export const metadata = { title: pageSeo.blogs.title, description: pageSeo.blogs.description ,alternates: {
     canonical: "https://www.siscosteelproducts.com/blogs",
-  },}
+  },
+  openGraph: pageOg.blogs,
+}
 
 // Safety net: even if on-demand revalidation or a cache layer misses, the list refreshes within 60s
 export const revalidate = 60

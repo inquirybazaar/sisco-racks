@@ -1,5 +1,6 @@
 import React from 'react';
 import { indianCities } from '@/lib/city';  
+import { cityOg } from '@/lib/og';
 import { redirect } from 'next/navigation';
 import MezzanineFloors from './MezzanineFloors';
 
@@ -11,12 +12,15 @@ export async function generateStaticParams() {
 
 const SITE_URL = "https://www.siscosteelproducts.com";
 
-// The SEO sheet lists a canonical for the Delhi mezzanine page only,
-// so no canonical is set for the other cities.
+// The SEO sheet lists a canonical and OG tags for the Delhi mezzanine page only,
+// so neither is set for the other cities.
 export async function generateMetadata({ params }) {
     const { location } = await params;
     if (location !== 'delhi') return {};
-    return { alternates: { canonical: `${SITE_URL}/delhi/mezzanine-floors` } };
+    return {
+        alternates: { canonical: `${SITE_URL}/delhi/mezzanine-floors` },
+        openGraph: cityOg('mezzanine-floors', location, 'Delhi'),
+    };
 }
 
 export default async function Page({ params }) {

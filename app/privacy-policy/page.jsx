@@ -1,6 +1,8 @@
 
 
-export const metadata = { alternates: { canonical: "https://www.siscosteelproducts.com/privacy-policy" } }
+import { pageOg } from "@/lib/og"
+
+export const metadata = { alternates: { canonical: "https://www.siscosteelproducts.com/privacy-policy" }, openGraph: pageOg.privacy }
 
 export default function PrivacyPolicyPage() {
   const sections = [

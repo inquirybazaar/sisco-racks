@@ -1,6 +1,8 @@
 
 
-export const metadata = { alternates: { canonical: "https://www.siscosteelproducts.com/refund-and-return-policy" } }
+import { pageOg } from "@/lib/og"
+
+export const metadata = { alternates: { canonical: "https://www.siscosteelproducts.com/refund-and-return-policy" }, openGraph: pageOg.refund }
 
 export default function ReturnRefundPolicyPage() {
   const sections = [

@@ -1,5 +1,7 @@
 
-export const metadata = { alternates: { canonical: "https://www.siscosteelproducts.com/shipping-policy" } }
+import { pageOg } from "@/lib/og"
+
+export const metadata = { alternates: { canonical: "https://www.siscosteelproducts.com/shipping-policy" }, openGraph: pageOg.shipping }
 
 export default function ShippingPolicy() {
   const sections = [

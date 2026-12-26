@@ -1,4 +1,5 @@
 import { pageSeo } from "@/lib/seo"
+import { pageOg } from "@/lib/og"
 import Hero from "@/components/Hero"
 import Marquee from "@/components/Marquee"
 import FeaturedProducts from "@/components/FeaturedProducts"
@@ -16,7 +17,7 @@ import SupplyNetwork from "@/components/SupplyNetwork"
 
 const Testimonials = dynamic(() => import("@/components/Testimonials"))
 
-export const metadata = { title: pageSeo.home.title, description: pageSeo.home.description }
+export const metadata = { title: pageSeo.home.title, description: pageSeo.home.description, openGraph: pageOg.home }
 
 export default function Home() {
   return (
